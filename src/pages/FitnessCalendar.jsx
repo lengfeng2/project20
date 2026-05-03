@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar, Card, Badge, Modal, List, Tag, Button, Space, Statistic, Row, Col, message } from 'antd';
 import { CheckCircleOutlined, ClockCircleOutlined, CalendarOutlined, FireOutlined, TrophyOutlined, CoffeeOutlined, HeartOutlined } from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
 
 const mockEvents = {
@@ -33,6 +34,7 @@ const mockEvents = {
 };
 
 function FitnessCalendar() {
+  const navigate = useNavigate();
   const [selectedDate, setSelectedDate] = useState(dayjs());
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedEvents, setSelectedEvents] = useState([]);
@@ -192,10 +194,10 @@ function FitnessCalendar() {
 
           <Card title="快捷操作" style={{ marginTop: 16 }}>
             <Space direction="vertical" style={{ width: '100%' }}>
-              <Button block icon={<FireOutlined />}>添加运动记录</Button>
-              <Button block icon={<CoffeeOutlined />}>添加饮食记录</Button>
-              <Button block icon={<HeartOutlined />}>添加身体数据</Button>
-              <Button block icon={<CalendarOutlined />}>预约课程</Button>
+              <Button block icon={<FireOutlined />} onClick={() => navigate('/exercise-log')}>添加运动记录</Button>
+              <Button block icon={<CoffeeOutlined />} onClick={() => navigate('/diet-log')}>添加饮食记录</Button>
+              <Button block icon={<HeartOutlined />} onClick={() => navigate('/body-data')}>添加身体数据</Button>
+              <Button block icon={<CalendarOutlined />} onClick={() => navigate('/course-appointment')}>预约课程</Button>
             </Space>
           </Card>
         </Col>

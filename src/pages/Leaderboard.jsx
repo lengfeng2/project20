@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, List, Avatar, Tag, Statistic, Row, Col, Tabs, Button, Space, Tooltip, Empty } from 'antd';
+import { Card, List, Avatar, Tag, Statistic, Row, Col, Tabs, Button, Space, Tooltip, Empty, Divider } from 'antd';
 import { TrophyOutlined, FireOutlined, ThunderboltOutlined, StarOutlined, UserOutlined, CalendarOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 
