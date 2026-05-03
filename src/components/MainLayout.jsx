@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Layout, Menu, Dropdown, Avatar, Button } from 'antd';
+import { Layout, Menu, Dropdown, Avatar, Button, message } from 'antd';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import {
   DashboardOutlined,
@@ -48,8 +48,16 @@ function MainLayout({ onLogout }) {
     navigate(key);
   };
 
+  const handleUserMenuClick = ({ key }) => {
+    if (key === 'profile') {
+      navigate('/profile');
+    } else if (key === 'settings') {
+      message.info('系统设置功能开发中...');
+    }
+  };
+
   const userMenu = (
-    <Menu>
+    <Menu onClick={handleUserMenuClick}>
       <Menu.Item key="profile" icon={<ProfileOutlined />}>
         个人设置
       </Menu.Item>

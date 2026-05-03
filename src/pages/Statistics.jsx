@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Card, Row, Col, Statistic, Tabs, Select, DatePicker, Space, Tag, List, Divider } from 'antd';
 
 const { TabPane } = Tabs;
-import { FireOutlined, CalendarOutlined, TrophyOutlined, HeartOutlined, CoffeeOutlined, UserOutlined, ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons';
+import { FireOutlined, CalendarOutlined, TrophyOutlined, HeartOutlined, CoffeeOutlined, UserOutlined, ArrowUpOutlined, ArrowDownOutlined, ClockCircleOutlined } from '@ant-design/icons';
 import ReactECharts from 'echarts-for-react';
 import dayjs from 'dayjs';
 

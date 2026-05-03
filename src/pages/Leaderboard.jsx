@@ -6,54 +6,156 @@ import dayjs from 'dayjs';
 const { TabPane } = Tabs;
 
 const mockLeaderboardData = {
-  streak: [
-    { rank: 1, name: '健身达人', avatar: '达', streak: 100, points: 2500 },
-    { rank: 2, name: '运动狂人', avatar: '运', streak: 85, points: 2125 },
-    { rank: 3, name: '张三', avatar: '张', streak: 15, points: 375 },
-    { rank: 4, name: '李四', avatar: '李', streak: 12, points: 300 },
-    { rank: 5, name: '王五', avatar: '王', streak: 10, points: 250 },
-    { rank: 6, name: '赵六', avatar: '赵', streak: 8, points: 200 },
-    { rank: 7, name: '钱七', avatar: '钱', streak: 7, points: 175 },
-    { rank: 8, name: '孙八', avatar: '孙', streak: 5, points: 125 },
-    { rank: 9, name: '周九', avatar: '周', streak: 4, points: 100 },
-    { rank: 10, name: '吴十', avatar: '吴', streak: 3, points: 75 }
-  ],
-  calories: [
-    { rank: 1, name: '健身达人', avatar: '达', value: 15000, unit: 'kcal', points: 3000 },
-    { rank: 2, name: '运动狂人', avatar: '运', value: 12500, unit: 'kcal', points: 2500 },
-    { rank: 3, name: '张三', avatar: '张', value: 4500, unit: 'kcal', points: 900 },
-    { rank: 4, name: '李四', avatar: '李', value: 3800, unit: 'kcal', points: 760 },
-    { rank: 5, name: '王五', avatar: '王', value: 3200, unit: 'kcal', points: 640 },
-    { rank: 6, name: '赵六', avatar: '赵', value: 2800, unit: 'kcal', points: 560 },
-    { rank: 7, name: '钱七', avatar: '钱', value: 2200, unit: 'kcal', points: 440 },
-    { rank: 8, name: '孙八', avatar: '孙', value: 1800, unit: 'kcal', points: 360 },
-    { rank: 9, name: '周九', avatar: '周', value: 1500, unit: 'kcal', points: 300 },
-    { rank: 10, name: '吴十', avatar: '吴', value: 1200, unit: 'kcal', points: 240 }
-  ],
-  duration: [
-    { rank: 1, name: '健身达人', avatar: '达', value: 5000, unit: '分钟', points: 2500 },
-    { rank: 2, name: '运动狂人', avatar: '运', value: 4200, unit: '分钟', points: 2100 },
-    { rank: 3, name: '张三', avatar: '张', value: 1500, unit: '分钟', points: 750 },
-    { rank: 4, name: '李四', avatar: '李', value: 1200, unit: '分钟', points: 600 },
-    { rank: 5, name: '王五', avatar: '王', value: 1000, unit: '分钟', points: 500 },
-    { rank: 6, name: '赵六', avatar: '赵', value: 900, unit: '分钟', points: 450 },
-    { rank: 7, name: '钱七', avatar: '钱', value: 750, unit: '分钟', points: 375 },
-    { rank: 8, name: '孙八', avatar: '孙', value: 600, unit: '分钟', points: 300 },
-    { rank: 9, name: '周九', avatar: '周', value: 500, unit: '分钟', points: 250 },
-    { rank: 10, name: '吴十', avatar: '吴', value: 400, unit: '分钟', points: 200 }
-  ],
-  badges: [
-    { rank: 1, name: '健身达人', avatar: '达', value: 25, unit: '个', points: 2500 },
-    { rank: 2, name: '运动狂人', avatar: '运', value: 20, unit: '个', points: 2000 },
-    { rank: 3, name: '张三', avatar: '张', value: 8, unit: '个', points: 800 },
-    { rank: 4, name: '李四', avatar: '李', value: 6, unit: '个', points: 600 },
-    { rank: 5, name: '王五', avatar: '王', value: 5, unit: '个', points: 500 },
-    { rank: 6, name: '赵六', avatar: '赵', value: 4, unit: '个', points: 400 },
-    { rank: 7, name: '钱七', avatar: '钱', value: 3, unit: '个', points: 300 },
-    { rank: 8, name: '孙八', avatar: '孙', value: 2, unit: '个', points: 200 },
-    { rank: 9, name: '周九', avatar: '周', value: 2, unit: '个', points: 200 },
-    { rank: 10, name: '吴十', avatar: '吴', value: 1, unit: '个', points: 100 }
-  ]
+  week: {
+    streak: [
+      { rank: 1, name: '健身达人', avatar: '达', streak: 7, points: 175 },
+      { rank: 2, name: '运动狂人', avatar: '运', streak: 6, points: 150 },
+      { rank: 3, name: '张三', avatar: '张', streak: 5, points: 125 },
+      { rank: 4, name: '李四', avatar: '李', streak: 4, points: 100 },
+      { rank: 5, name: '王五', avatar: '王', streak: 3, points: 75 },
+      { rank: 6, name: '赵六', avatar: '赵', streak: 2, points: 50 },
+      { rank: 7, name: '钱七', avatar: '钱', streak: 2, points: 50 },
+      { rank: 8, name: '孙八', avatar: '孙', streak: 1, points: 25 },
+      { rank: 9, name: '周九', avatar: '周', streak: 1, points: 25 },
+      { rank: 10, name: '吴十', avatar: '吴', streak: 0, points: 0 }
+    ],
+    calories: [
+      { rank: 1, name: '健身达人', avatar: '达', value: 3500, unit: 'kcal', points: 700 },
+      { rank: 2, name: '运动狂人', avatar: '运', value: 2800, unit: 'kcal', points: 560 },
+      { rank: 3, name: '张三', avatar: '张', value: 2100, unit: 'kcal', points: 420 },
+      { rank: 4, name: '李四', avatar: '李', value: 1800, unit: 'kcal', points: 360 },
+      { rank: 5, name: '王五', avatar: '王', value: 1500, unit: 'kcal', points: 300 },
+      { rank: 6, name: '赵六', avatar: '赵', value: 1200, unit: 'kcal', points: 240 },
+      { rank: 7, name: '钱七', avatar: '钱', value: 900, unit: 'kcal', points: 180 },
+      { rank: 8, name: '孙八', avatar: '孙', value: 600, unit: 'kcal', points: 120 },
+      { rank: 9, name: '周九', avatar: '周', value: 400, unit: 'kcal', points: 80 },
+      { rank: 10, name: '吴十', avatar: '吴', value: 200, unit: 'kcal', points: 40 }
+    ],
+    duration: [
+      { rank: 1, name: '健身达人', avatar: '达', value: 420, unit: '分钟', points: 210 },
+      { rank: 2, name: '运动狂人', avatar: '运', value: 360, unit: '分钟', points: 180 },
+      { rank: 3, name: '张三', avatar: '张', value: 300, unit: '分钟', points: 150 },
+      { rank: 4, name: '李四', avatar: '李', value: 240, unit: '分钟', points: 120 },
+      { rank: 5, name: '王五', avatar: '王', value: 180, unit: '分钟', points: 90 },
+      { rank: 6, name: '赵六', avatar: '赵', value: 150, unit: '分钟', points: 75 },
+      { rank: 7, name: '钱七', avatar: '钱', value: 120, unit: '分钟', points: 60 },
+      { rank: 8, name: '孙八', avatar: '孙', value: 90, unit: '分钟', points: 45 },
+      { rank: 9, name: '周九', avatar: '周', value: 60, unit: '分钟', points: 30 },
+      { rank: 10, name: '吴十', avatar: '吴', value: 30, unit: '分钟', points: 15 }
+    ],
+    badges: [
+      { rank: 1, name: '健身达人', avatar: '达', value: 3, unit: '个', points: 300 },
+      { rank: 2, name: '运动狂人', avatar: '运', value: 2, unit: '个', points: 200 },
+      { rank: 3, name: '张三', avatar: '张', value: 1, unit: '个', points: 100 },
+      { rank: 4, name: '李四', avatar: '李', value: 1, unit: '个', points: 100 },
+      { rank: 5, name: '王五', avatar: '王', value: 0, unit: '个', points: 0 },
+      { rank: 6, name: '赵六', avatar: '赵', value: 0, unit: '个', points: 0 },
+      { rank: 7, name: '钱七', avatar: '钱', value: 0, unit: '个', points: 0 },
+      { rank: 8, name: '孙八', avatar: '孙', value: 0, unit: '个', points: 0 },
+      { rank: 9, name: '周九', avatar: '周', value: 0, unit: '个', points: 0 },
+      { rank: 10, name: '吴十', avatar: '吴', value: 0, unit: '个', points: 0 }
+    ]
+  },
+  month: {
+    streak: [
+      { rank: 1, name: '健身达人', avatar: '达', streak: 30, points: 750 },
+      { rank: 2, name: '运动狂人', avatar: '运', streak: 25, points: 625 },
+      { rank: 3, name: '张三', avatar: '张', streak: 15, points: 375 },
+      { rank: 4, name: '李四', avatar: '李', streak: 12, points: 300 },
+      { rank: 5, name: '王五', avatar: '王', streak: 10, points: 250 },
+      { rank: 6, name: '赵六', avatar: '赵', streak: 8, points: 200 },
+      { rank: 7, name: '钱七', avatar: '钱', streak: 7, points: 175 },
+      { rank: 8, name: '孙八', avatar: '孙', streak: 5, points: 125 },
+      { rank: 9, name: '周九', avatar: '周', streak: 4, points: 100 },
+      { rank: 10, name: '吴十', avatar: '吴', streak: 3, points: 75 }
+    ],
+    calories: [
+      { rank: 1, name: '健身达人', avatar: '达', value: 12000, unit: 'kcal', points: 2400 },
+      { rank: 2, name: '运动狂人', avatar: '运', value: 10000, unit: 'kcal', points: 2000 },
+      { rank: 3, name: '张三', avatar: '张', value: 8000, unit: 'kcal', points: 1600 },
+      { rank: 4, name: '李四', avatar: '李', value: 6500, unit: 'kcal', points: 1300 },
+      { rank: 5, name: '王五', avatar: '王', value: 5000, unit: 'kcal', points: 1000 },
+      { rank: 6, name: '赵六', avatar: '赵', value: 4500, unit: 'kcal', points: 900 },
+      { rank: 7, name: '钱七', avatar: '钱', value: 3500, unit: 'kcal', points: 700 },
+      { rank: 8, name: '孙八', avatar: '孙', value: 2500, unit: 'kcal', points: 500 },
+      { rank: 9, name: '周九', avatar: '周', value: 2000, unit: 'kcal', points: 400 },
+      { rank: 10, name: '吴十', avatar: '吴', value: 1500, unit: 'kcal', points: 300 }
+    ],
+    duration: [
+      { rank: 1, name: '健身达人', avatar: '达', value: 1800, unit: '分钟', points: 900 },
+      { rank: 2, name: '运动狂人', avatar: '运', value: 1500, unit: '分钟', points: 750 },
+      { rank: 3, name: '张三', avatar: '张', value: 1200, unit: '分钟', points: 600 },
+      { rank: 4, name: '李四', avatar: '李', value: 1000, unit: '分钟', points: 500 },
+      { rank: 5, name: '王五', avatar: '王', value: 800, unit: '分钟', points: 400 },
+      { rank: 6, name: '赵六', avatar: '赵', value: 700, unit: '分钟', points: 350 },
+      { rank: 7, name: '钱七', avatar: '钱', value: 600, unit: '分钟', points: 300 },
+      { rank: 8, name: '孙八', avatar: '孙', value: 450, unit: '分钟', points: 225 },
+      { rank: 9, name: '周九', avatar: '周', value: 350, unit: '分钟', points: 175 },
+      { rank: 10, name: '吴十', avatar: '吴', value: 250, unit: '分钟', points: 125 }
+    ],
+    badges: [
+      { rank: 1, name: '健身达人', avatar: '达', value: 12, unit: '个', points: 1200 },
+      { rank: 2, name: '运动狂人', avatar: '运', value: 10, unit: '个', points: 1000 },
+      { rank: 3, name: '张三', avatar: '张', value: 5, unit: '个', points: 500 },
+      { rank: 4, name: '李四', avatar: '李', value: 4, unit: '个', points: 400 },
+      { rank: 5, name: '王五', avatar: '王', value: 3, unit: '个', points: 300 },
+      { rank: 6, name: '赵六', avatar: '赵', value: 2, unit: '个', points: 200 },
+      { rank: 7, name: '钱七', avatar: '钱', value: 2, unit: '个', points: 200 },
+      { rank: 8, name: '孙八', avatar: '孙', value: 1, unit: '个', points: 100 },
+      { rank: 9, name: '周九', avatar: '周', value: 1, unit: '个', points: 100 },
+      { rank: 10, name: '吴十', avatar: '吴', value: 0, unit: '个', points: 0 }
+    ]
+  },
+  all: {
+    streak: [
+      { rank: 1, name: '健身达人', avatar: '达', streak: 100, points: 2500 },
+      { rank: 2, name: '运动狂人', avatar: '运', streak: 85, points: 2125 },
+      { rank: 3, name: '张三', avatar: '张', streak: 15, points: 375 },
+      { rank: 4, name: '李四', avatar: '李', streak: 12, points: 300 },
+      { rank: 5, name: '王五', avatar: '王', streak: 10, points: 250 },
+      { rank: 6, name: '赵六', avatar: '赵', streak: 8, points: 200 },
+      { rank: 7, name: '钱七', avatar: '钱', streak: 7, points: 175 },
+      { rank: 8, name: '孙八', avatar: '孙', streak: 5, points: 125 },
+      { rank: 9, name: '周九', avatar: '周', streak: 4, points: 100 },
+      { rank: 10, name: '吴十', avatar: '吴', streak: 3, points: 75 }
+    ],
+    calories: [
+      { rank: 1, name: '健身达人', avatar: '达', value: 15000, unit: 'kcal', points: 3000 },
+      { rank: 2, name: '运动狂人', avatar: '运', value: 12500, unit: 'kcal', points: 2500 },
+      { rank: 3, name: '张三', avatar: '张', value: 4500, unit: 'kcal', points: 900 },
+      { rank: 4, name: '李四', avatar: '李', value: 3800, unit: 'kcal', points: 760 },
+      { rank: 5, name: '王五', avatar: '王', value: 3200, unit: 'kcal', points: 640 },
+      { rank: 6, name: '赵六', avatar: '赵', value: 2800, unit: 'kcal', points: 560 },
+      { rank: 7, name: '钱七', avatar: '钱', value: 2200, unit: 'kcal', points: 440 },
+      { rank: 8, name: '孙八', avatar: '孙', value: 1800, unit: 'kcal', points: 360 },
+      { rank: 9, name: '周九', avatar: '周', value: 1500, unit: 'kcal', points: 300 },
+      { rank: 10, name: '吴十', avatar: '吴', value: 1200, unit: 'kcal', points: 240 }
+    ],
+    duration: [
+      { rank: 1, name: '健身达人', avatar: '达', value: 5000, unit: '分钟', points: 2500 },
+      { rank: 2, name: '运动狂人', avatar: '运', value: 4200, unit: '分钟', points: 2100 },
+      { rank: 3, name: '张三', avatar: '张', value: 1500, unit: '分钟', points: 750 },
+      { rank: 4, name: '李四', avatar: '李', value: 1200, unit: '分钟', points: 600 },
+      { rank: 5, name: '王五', avatar: '王', value: 1000, unit: '分钟', points: 500 },
+      { rank: 6, name: '赵六', avatar: '赵', value: 900, unit: '分钟', points: 450 },
+      { rank: 7, name: '钱七', avatar: '钱', value: 750, unit: '分钟', points: 375 },
+      { rank: 8, name: '孙八', avatar: '孙', value: 600, unit: '分钟', points: 300 },
+      { rank: 9, name: '周九', avatar: '周', value: 500, unit: '分钟', points: 250 },
+      { rank: 10, name: '吴十', avatar: '吴', value: 400, unit: '分钟', points: 200 }
+    ],
+    badges: [
+      { rank: 1, name: '健身达人', avatar: '达', value: 25, unit: '个', points: 2500 },
+      { rank: 2, name: '运动狂人', avatar: '运', value: 20, unit: '个', points: 2000 },
+      { rank: 3, name: '张三', avatar: '张', value: 8, unit: '个', points: 800 },
+      { rank: 4, name: '李四', avatar: '李', value: 6, unit: '个', points: 600 },
+      { rank: 5, name: '王五', avatar: '王', value: 5, unit: '个', points: 500 },
+      { rank: 6, name: '赵六', avatar: '赵', value: 4, unit: '个', points: 400 },
+      { rank: 7, name: '钱七', avatar: '钱', value: 3, unit: '个', points: 300 },
+      { rank: 8, name: '孙八', avatar: '孙', value: 2, unit: '个', points: 200 },
+      { rank: 9, name: '周九', avatar: '周', value: 2, unit: '个', points: 200 },
+      { rank: 10, name: '吴十', avatar: '吴', value: 1, unit: '个', points: 100 }
+    ]
+  }
 };
 
 function Leaderboard() {
@@ -61,16 +163,17 @@ function Leaderboard() {
   const [activePeriod, setActivePeriod] = useState('week');
 
   const getCurrentData = () => {
-    return mockLeaderboardData[activeTab] || [];
+    const periodData = mockLeaderboardData[activePeriod] || mockLeaderboardData.week;
+    return periodData[activeTab] || [];
   };
 
+  const currentData = getCurrentData();
+  
   const getMyRank = () => {
-    const data = getCurrentData();
-    return data.findIndex(item => item.name === '张三');
+    return currentData.findIndex(item => item.name === '张三');
   };
 
   const myRankIndex = getMyRank();
-  const currentData = getCurrentData();
 
   const getTabConfig = (tab) => {
     const configs = {
